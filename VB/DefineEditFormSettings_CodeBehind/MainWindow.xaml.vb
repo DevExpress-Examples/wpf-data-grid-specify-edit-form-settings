@@ -1,6 +1,7 @@
 Imports DevExpress.Mvvm
 Imports DevExpress.Xpf.Grid
 Imports System.Collections.Generic
+Imports System.Linq
 Imports System.Windows
 
 Namespace DefineEditFormSettings_CodeBehind
@@ -62,9 +63,12 @@ Namespace DefineEditFormSettings_CodeBehind
     Public Partial Class MainWindow
         Inherits Window
 
+        Private ReadOnly employees As List(Of Employee)
+
         Public Sub New()
             Me.InitializeComponent()
-            Me.grid.ItemsSource = New List(Of Employee)(GetEmployees())
+            employees = New List(Of Employee)(GetEmployees())
+            Me.grid.ItemsSource = employees
         End Sub
 
         Private Iterator Function GetEmployees() As IEnumerable(Of Employee)
@@ -90,7 +94,7 @@ Namespace DefineEditFormSettings_CodeBehind
 
         Private Sub OnRowEditStarting(ByVal sender As Object, ByVal e As RowEditStartingEventArgs)
             If Equals(e.RowHandle, DataControlBase.NewItemRowHandle) Then
-                e.CellEditors(0).Value = Me.grid.VisibleRowCount + 1
+                e.CellEditors(0).Value = employees.Max(Function(x) x.Id) + 1
                 e.CellEditors(4).ReadOnly = True
             Else
                 e.CellEditors(0).ReadOnly = True
