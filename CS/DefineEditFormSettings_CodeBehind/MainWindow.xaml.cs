@@ -15,9 +15,12 @@ namespace DefineEditFormSettings_CodeBehind {
     }
 
     public partial class MainWindow : Window {
+        readonly List<Employee> employees;
+
         public MainWindow() {
             InitializeComponent();
-            grid.ItemsSource = new List<Employee>(GetEmployees());
+            employees = new List<Employee>(GetEmployees());
+            grid.ItemsSource = employees;
         }
 
         IEnumerable<Employee> GetEmployees() {
@@ -47,7 +50,7 @@ namespace DefineEditFormSettings_CodeBehind {
 
         private void OnRowEditStarting(object sender, RowEditStartingEventArgs e) {
             if(Equals(e.RowHandle, DataControlBase.NewItemRowHandle)) {
-                e.CellEditors[0].Value = grid.VisibleRowCount + 1;
+                e.CellEditors[0].Value = employees.Max(x => x.Id) + 1;
                 e.CellEditors[4].ReadOnly = true;
 
             } else {
